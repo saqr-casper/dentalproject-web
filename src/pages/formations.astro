@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CTA from '../components/CTA.astro';
+import { COLLEGE } from '../data/site';
+import posts from '../data/posts.json';
+---
+
+<Base title="Formations" description={`${COLLEGE.title} : ${COLLEGE.partners}. Implantologie, dentisterie digitale, laser, esthétique, endodontie, parodontologie, chirurgie.`}>
+  <PageHero eyebrow={COLLEGE.partners} crumbs={[{ label: 'Actualités' }, { label: 'Formations' }]}>
+    <Fragment slot="title">Diplômes <span class="serif">universitaires</span></Fragment>
+    <p class="lead" data-reveal style="--d:.2s">
+      {COLLEGE.title}. Pour vous assurer une meilleure utilisation des produits, Dental Project organise des formations en collaboration avec des Institutions
+      Universitaires et des praticiens spécialisés.
+    </p>
+    <div class="btn-row" style="margin-top:32px;--d:.3s" data-reveal>
+      <a class="btn btn--primary" href={`mailto:${COLLEGE.email}`} data-magnetic><Icon name="mail" /> {COLLEGE.email}</a>
+      {
+        COLLEGE.phones.map((p) => (
+          <a class="btn btn--ghost" href={`tel:+212${p.replace(/\s/g, '').slice(1)}`}>
+            <Icon name="phone" /> {p}
+          </a>
+        ))
+      }
+    </div>
+  </PageHero>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="programmes">
+        {
+          COLLEGE.programmes.map((p, i) => (
+            <figure class="programme" data-reveal style={`--d:${(i % 3) * 0.06}s`}>
+              <a href={p.image} target="_blank" rel="noopener" class="programme__media">
+                <img src={p.image} alt={`Affiche : ${p.title}`} loading="lazy" decoding="async" width="560" height="730" />
+              </a>
+              <figcaption>
+                <span class="programme__num">{String(i + 1).padStart(2, '0')}</span>
+                {p.title}
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {
+    posts.length > 0 && (
+      <section class="section section--tight">
+        <div class="container">
+          <p class="eyebrow" data-reveal>Archives</p>
+          <div class="posts" style="margin-top:20px">
+            {posts.map((p) => (
+              <article class="post" data-reveal>
+                <div class="post__num">{new Date(p.date).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })}</div>
+                <h3>{p.title}</h3>
+                <a class="link-arrow" href={`${p.path}/`}>
+                  Lire <Icon name="arrow" />
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <CTA />
+</Base>

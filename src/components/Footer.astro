@@ -1,0 +1,106 @@
+---
+import Icon from './Icon.astro';
+import { APPS, CONTACT, PROMISES, RABAT, SITE, SOCIAL } from '../data/site';
+import { CONSUMABLES, EQUIPMENT, catBySlug, catHref } from '../data/catalog';
+const year = new Date().getFullYear();
+const cats = (slugs: string[]) => slugs.map(catBySlug);
+---
+
+<section class="promises" aria-label="Nos engagements">
+  <div class="container promises__row">
+    {
+      PROMISES.map((p) => (
+        <div class="promise">
+          <Icon name={p.icon} />
+          <span>
+            <strong>{p.title}</strong>
+            <small>{p.text}</small>
+          </span>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img class="logo-on-dark" src="/img/brand/wordmark-light.png" alt="Dental Project" width="589" height="93" />
+        <img class="logo-on-light" src="/img/brand/wordmark.png" alt="Dental Project" width="589" height="93" />
+        <p>
+          L’équipe Dental Project vous accompagne dans les différentes étapes de votre projet à travers une panoplie de produits et équipements, et reste à votre
+          disposition pour répondre à toutes vos questions.
+        </p>
+        <div class="socials">
+          {
+            SOCIAL.map((s) => (
+              <a href={s.href} target="_blank" rel="noopener" aria-label={s.name}>
+                <Icon name={s.name === 'Instagram' ? 'instagram' : 'facebook'} />
+              </a>
+            ))
+          }
+        </div>
+        <p class="footer__apps">
+          Notre application mobile :
+          {APPS.map((a, i) => (
+            <>
+              {i > 0 && ' · '}
+              <a href={a.href} target="_blank" rel="noopener">{a.name}</a>
+            </>
+          ))}
+        </p>
+      </div>
+      <div>
+        <h4>Équipements</h4>
+        <ul>
+          {cats(EQUIPMENT).map((c) => <li><a href={catHref(c)}>{c.name}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h4>Consommables</h4>
+        <ul>
+          {cats(CONSUMABLES).slice(0, 8).map((c) => <li><a href={catHref(c)}>{c.name}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h4>Dental Project</h4>
+        <ul>
+          <li><a href="/about/">Présentation</a></li>
+          <li><a href="/shop/">Tous les produits</a></li>
+          <li><a href="/catalogue/">Catalogue 2024-2025</a></li>
+          <li><a href="/promotion/">Promotion</a></li>
+          <li><a href="/formations/">Formations</a></li>
+          <li><a href="/evenements/">Événements</a></li>
+          <li><a href="/contact-v2/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Avez-vous des questions ?</h4>
+        <ul>
+          <li>
+            <a href={CONTACT.maps} target="_blank" rel="noopener">
+              {CONTACT.street}
+              <br />
+              {CONTACT.district}, {CONTACT.zip} {CONTACT.city}
+            </a>
+          </li>
+          <li><a href={CONTACT.telHref}>{CONTACT.tel}</a></li>
+          <li><a href={CONTACT.savHref}>S.A.V : {CONTACT.sav}</a></li>
+          <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+          {CONTACT.hours.map((h) => <li><span>{h.days} : {h.time}</span></li>)}
+          <li>
+            <a href={RABAT.maps} target="_blank" rel="noopener">Agence de {RABAT.city} : {RABAT.tel}</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer__giant" aria-hidden="true">Dental<span>Project</span></div>
+  <div class="footer__bottom">
+    <div class="container">
+      <span>Dental Project © {year}. Tous droits réservés.</span>
+      <span>{SITE.tagline}</span>
+    </div>
+  </div>
+</footer>

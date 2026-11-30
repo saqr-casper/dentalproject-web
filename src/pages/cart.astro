@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { CONTACT } from '../data/site';
+---
+
+<Base title="Panier" description="Votre sélection de produits Dental Project, à envoyer en un clic à notre équipe.">
+  <PageHero eyebrow="Mon panier" crumbs={[{ label: 'Produits', href: '/shop/' }, { label: 'Panier' }]}>
+    <Fragment slot="title">Votre <span class="serif">sélection</span></Fragment>
+    <p class="lead" data-reveal style="--d:.2s">
+      Vérifiez les produits et les quantités, puis envoyez votre commande : l’équipe Dental Project vous confirme la disponibilité, le total et la livraison.
+    </p>
+  </PageHero>
+
+  <section class="section" style="padding-top:0">
+    <div class="container quote">
+      <div>
+        <ul class="qlist" data-quote-list></ul>
+        <div class="qtotal" data-quote-total hidden>
+          <span>Total</span>
+          <strong></strong>
+          <small></small>
+        </div>
+        <div class="qempty" data-quote-empty hidden>
+          <Icon name="bag" />
+          <h2 class="h3">Votre panier est vide</h2>
+          <p class="muted">Parcourez le catalogue et ajoutez des produits avec le bouton « + ».</p>
+          <a class="btn btn--primary" href="/shop/">Voir les produits <Icon name="arrow" /></a>
+        </div>
+      </div>
+      <form class="form" data-quote-form data-quote-mail={CONTACT.email} hidden novalidate>
+        <h2 class="h3" style="margin:0 0 20px">Vos coordonnées</h2>
+        <div class="form__grid">
+          <div class="field field--full"><label for="q-nom">Nom complet *</label><input id="q-nom" name="nom" autocomplete="name" required /></div>
+          <div class="field field--full"><label for="q-societe">Cabinet / Société</label><input id="q-societe" name="societe" autocomplete="organization" /></div>
+          <div class="field"><label for="q-tel">Téléphone *</label><input id="q-tel" name="tel" type="tel" autocomplete="tel" required /></div>
+          <div class="field"><label for="q-ville">Ville</label><input id="q-ville" name="ville" autocomplete="address-level2" /></div>
+          <div class="field field--full"><label for="q-adresse">Adresse de livraison</label><input id="q-adresse" name="adresse" autocomplete="street-address" /></div>
+          <div class="field field--full"><label for="q-email">E-mail *</label><input id="q-email" name="email" type="email" autocomplete="email" required /></div>
+          <div class="field field--full"><label for="q-message">Précisions</label><textarea id="q-message" name="message" style="min-height:110px"></textarea></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn--primary" type="submit" data-magnetic>Envoyer ma commande <Icon name="arrow" /></button>
+          <a class="btn btn--ghost" href={CONTACT.telHref}><Icon name="phone" /> {CONTACT.tel}</a>
+        </div>
+        <p class="form__note" data-sent hidden>Votre messagerie s’ouvre avec la commande prête à envoyer à {CONTACT.email}.</p>
+      </form>
+    </div>
+  </section>
+</Base>

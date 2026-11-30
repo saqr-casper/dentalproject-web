@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CTA from '../components/CTA.astro';
+import { CLOSING, FACTS, LETTER, MISSION, MISSION_INTRO, MOTIVATION, VALUES, VISION } from '../data/about';
+import { CERTIFICATION } from '../data/site';
+const icons = ['handshake', 'student', 'support'] as const;
+---
+
+<Base title="Présentation" description={LETTER.text}>
+  <PageHero eyebrow="Présentation · Dental Project" crumbs={[{ label: 'Présentation' }]}>
+    <Fragment slot="title">Chers <span class="serif">Docteurs</span></Fragment>
+    <p class="lead" data-reveal style="--d:.2s">{LETTER.text}</p>
+  </PageHero>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="facts">
+        {
+          FACTS.map((f, i) => (
+            <div class="fact" data-reveal style={`--d:${i * 0.08}s`}>
+              <div class="fact__value">{f.value}</div>
+              <div class="fact__label">{f.label}</div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container" style="display:grid;gap:clamp(96px,12vw,160px)">
+      <div class="split">
+        <div class="split__media" data-reveal data-parallax><img src="/img/home/cabinet.webp" alt="Un praticien et sa patiente au cabinet" loading="lazy" /></div>
+        <div class="split__text">
+          <p class="eyebrow" data-reveal><span class="num">01</span> Notre mission</p>
+          <h2 class="h2" data-split>Trois <span class="serif">volets</span></h2>
+          <p data-reveal style="margin-top:28px">{MISSION_INTRO}</p>
+          <ul class="list-check">
+            {
+              MISSION.map((m, i) => (
+                <li data-reveal style={`--d:${i * 0.08}s`}>
+                  {m.text}
+                </li>
+              ))
+            }
+          </ul>
+          <p class="lead" data-reveal style="margin-top:28px">{MOTIVATION}</p>
+        </div>
+      </div>
+
+      <div class="split split--rev">
+        <div class="split__media split__media--paper" data-reveal data-parallax>
+          <img src={CERTIFICATION.image} alt={`Certification ${CERTIFICATION.body} ${CERTIFICATION.label}`} loading="lazy" />
+        </div>
+        <div class="split__text">
+          <p class="eyebrow" data-reveal><span class="num">02</span> Notre vision</p>
+          <h2 class="h2" data-split>Donner un sens à la <span class="serif">performance</span></h2>
+          <p class="lead" data-reveal style="margin-top:28px">{VISION.text}</p>
+          <p data-reveal style="margin-top:20px" class="muted">
+            Dental Project affiche la certification {CERTIFICATION.label} ({CERTIFICATION.body}) : « nous nous engageons pour vous jusqu’au bout ».
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-reveal><span class="num">03</span> Ce que nous vous apportons</p>
+          <h2 class="h2" data-split>À vos côtés, <span class="serif">au quotidien</span></h2>
+        </div>
+        <p data-reveal><strong>Nos valeurs :</strong> {VALUES}</p>
+      </div>
+      <div class="pillars">
+        {
+          MISSION.map((m, i) => (
+            <div class="card" data-reveal style={`--d:${i * 0.1}s`}>
+              <span class="card__num">0{i + 1}</span>
+              <div class="card__icon">
+                <Icon name={icons[i]} />
+              </div>
+              <h3>{m.title}</h3>
+              <p>{m.text}</p>
+            </div>
+          ))
+        }
+      </div>
+      <p class="lead" data-reveal style="margin-top:56px;max-width:60ch">{CLOSING}</p>
+    </div>
+  </section>
+
+  <CTA />
+</Base>

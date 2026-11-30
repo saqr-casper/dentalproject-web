@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CategoryCard from '../../components/CategoryCard.astro';
+import Shop from '../../components/Shop.astro';
+import CTA from '../../components/CTA.astro';
+import { CATEGORIES, EQUIPMENT, brandsIn, catHref, children, productsIn, trail, type Category } from '../../data/catalog';
+
+export function getStaticPaths() {
+  return CATEGORIES.map((category) => ({ params: { path: category.path.replace('/product-category/', '') }, props: { category } }));
+}
+const { category: c } = Astro.props as { category: Category };
+const crumbs = trail(c);
+const subs = children(c.id).filter((s) => productsIn(s.id).length > 0);
+const products = productsIn(c.id);
+const brands = brandsIn(c, 4);
+const family = EQUIPMENT.includes(crumbs[0].slug) ? 'Équipements' : 'Consommables';
+const n = `${products.length} produit${products.length > 1 ? 's' : ''}`;
+const lead = brands.length
+  ? `${n} dans la catégorie ${c.name}, avec notamment ${brands.join(', ').replace(/, ([^,]*)$/, ' et $1')}.`
+  : `${n} dans la catégorie ${c.name}.`;
+---
+
+<Base title={c.name} description={`${c.name} : ${n} chez Dental Project, vente du matériel et consommable dentaire à Casablanca.`}>
+  <PageHero
+    eyebrow={`${family} · ${n}`}
+    crumbs={[{ label: 'Produits', href: '/shop/' }, ...crumbs.map((x, i) => ({ label: x.name, href: i < crumbs.length - 1 ? catHref(x) : undefined }))]}
+  >
+    <Fragment slot="title">{c.name}</Fragment>
+    <p class="lead" data-reveal style="--d:.2s">{lead}</p>
+  </PageHero>
+
+  {
+    subs.length > 0 && (
+      <section class="container" style="margin-bottom:clamp(48px,6vw,80px)">
+        <div class="ccards ccards--small">
+          {subs.map((s, i) => (
+            <CategoryCard category={s} delay={(i % 4) * 0.05} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      {
+        products.length ? (
+          <Shop products={products} chips={subs} />
+        ) : (
+          <p class="lead" data-reveal>
+            Aucun produit n’est en ligne dans cette catégorie pour le moment. <a href="/contact-v2/">Contactez-nous</a> : notre équipe vous oriente vers
+            la solution adaptée.
+          </p>
+        )
+      }
+    </div>
+  </section>
+
+  <CTA />
+</Base>

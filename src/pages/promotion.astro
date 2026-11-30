@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ProductCard from '../components/ProductCard.astro';
+import Icon from '../components/Icon.astro';
+import CTA from '../components/CTA.astro';
+import { PRODUCTS } from '../data/catalog';
+import { SLIDES } from '../data/site';
+
+const onSale = PRODUCTS.filter((p) => p.onSale && p.regular);
+// The offers of the current home page slider.
+const offers = SLIDES;
+---
+
+<Base title="Promotion" description="Les promotions et les offres du moment chez Dental Project.">
+  <PageHero eyebrow="Actualités · Promotion" crumbs={[{ label: 'Actualités' }, { label: 'Promotion' }]}>
+    <Fragment slot="title">Les offres du <span class="serif">moment</span></Fragment>
+    <p class="lead" data-reveal style="--d:.2s">Les produits en promotion dans le catalogue en ligne, et les offres mises en avant par Dental Project.</p>
+  </PageHero>
+
+  {
+    onSale.length > 0 && (
+      <section class="section" style="padding-top:0">
+        <div class="container">
+          <p class="eyebrow" data-reveal>En promotion</p>
+          <div class="products" style="margin-top:24px">
+            {onSale.map((p, i) => (
+              <ProductCard product={p} delay={i * 0.06} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <p class="eyebrow" data-reveal>À la une</p>
+      <div class="offers" style="margin-top:24px">
+        {
+          offers.map((o, i) => (
+            <a class="offer" href={o.href} data-reveal style={`--d:${(i % 3) * 0.06}s`}>
+              <span class="offer__media">
+                <img src={o.image} alt="" loading="lazy" decoding="async" />
+              </span>
+              <span class="offer__body">
+                <small>{o.kicker}</small>
+                <strong>{o.title}</strong>
+                <span class="link-arrow">
+                  Découvrir <Icon name="arrow" />
+                </span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</Base>

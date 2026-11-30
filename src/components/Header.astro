@@ -1,0 +1,110 @@
+---
+import Icon from './Icon.astro';
+import { NAV } from '../data/nav';
+import { CONTACT } from '../data/site';
+
+// WordPress addresses end with a slash (/about/); compare without it.
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (href: string) => {
+  const h = href.replace(/\/$/, '') || '/';
+  if (h === '/') return path === '/';
+  return path === h || path.startsWith(h + '/');
+};
+---
+
+<header class="header" data-header>
+  <div class="container header__inner">
+    <a class="brand" href="/" aria-label="Dental Project, accueil">
+      <img class="logo-on-dark" src="/img/brand/wordmark-light.png" alt="Dental Project" width="589" height="93" />
+      <img class="logo-on-light" src="/img/brand/wordmark.png" alt="Dental Project" width="589" height="93" />
+    </a>
+
+    <nav class="nav" aria-label="Navigation principale">
+      {
+        NAV.map((item) =>
+          item.children ? (
+            <div class="nav__item">
+              <a class="nav__link" href={item.href} aria-current={isCurrent(item.href) && !item.all ? 'page' : undefined}>
+                {item.label}
+                <Icon name="chevron" />
+              </a>
+              <div class:list={['mega', { 'mega--wide': item.children.length > 6, 'mega--small': !item.all }]}>
+                {item.children.map((c) => (
+                  <a href={c.href}>
+                    <strong>{c.label}</strong>
+                    <span>{c.note}</span>
+                  </a>
+                ))}
+                {item.all && (
+                  <a class="mega__all" href={item.href}>
+                    <span>
+                      <strong>{item.all.label}</strong>
+                      <span>{item.all.note}</span>
+                    </span>
+                    <i class="mega__go" aria-hidden="true">
+                      <Icon name="arrow" />
+                    </i>
+                  </a>
+                )}
+              </div>
+            </div>
+          ) : (
+            <a class="nav__link" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          ),
+        )
+      }
+    </nav>
+
+    <div class="header__cta">
+      <button class="icon-btn" type="button" data-search-open aria-label="Rechercher un produit">
+        <Icon name="search" />
+      </button>
+      <a class="icon-btn" href="/cart/" aria-label="Mon panier" data-quote-link>
+        <Icon name="bag" />
+        <span class="icon-btn__count" data-quote-count hidden>0</span>
+      </a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Basculer entre le thème clair et sombre">
+        <Icon name="moon" class="moon" />
+        <Icon name="sun" class="sun" />
+      </button>
+      <a class="btn btn--primary btn--sm" href="/contact-v2/" data-magnetic>Contact</a>
+      <button class="burger" type="button" aria-label="Menu" aria-expanded="false" data-burger><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-menu" aria-label="Menu mobile">
+  <a href="/">Accueil</a>
+  {
+    NAV.map((item) => (
+      <>
+        <a href={item.href}>{item.label}</a>
+        {item.children && (
+          <div class="sub">
+            {item.children.map((c) => (
+              <a href={c.href}>{c.label}</a>
+            ))}
+          </div>
+        )}
+      </>
+    ))
+  }
+  <a href="/contact-v2/">Contact</a>
+  <a class="btn btn--primary" href={CONTACT.telHref}><Icon name="phone" /> {CONTACT.tel}</a>
+</nav>
+
+<div class="search" data-search hidden>
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Rechercher dans le catalogue">
+    <div class="search__bar">
+      <Icon name="search" />
+      <input type="search" placeholder="Rechercher un produit, une marque, une catégorie…" autocomplete="off" data-search-input aria-label="Rechercher" />
+      <button type="button" class="search__close" data-search-close aria-label="Fermer"><Icon name="close" /></button>
+    </div>
+    <div class="search__results" data-search-results>
+      <p class="search__hint">Plus de 500 produits : scanners intra-oraux, units, autoclaves, lasers, fraises, composites…</p>
+    </div>
+  </div>
+</div>

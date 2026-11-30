@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CTA from '../components/CTA.astro';
+import { SOCIAL } from '../data/site';
+---
+
+<Base title="Événements" description="Les événements Dental Project : salons, congrès et rencontres avec les praticiens.">
+  <PageHero eyebrow="Actualités · Événements" crumbs={[{ label: 'Actualités' }, { label: 'Événements' }]}>
+    <Fragment slot="title">Nos <span class="serif">événements</span></Fragment>
+    <p class="lead" data-reveal style="--d:.2s">
+      Aucun événement n’est annoncé pour le moment. Suivez Dental Project sur Facebook et Instagram pour ne rien manquer, et retrouvez le programme des diplômes
+      universitaires.
+    </p>
+    <div class="btn-row" style="margin-top:32px" data-reveal>
+      <a class="btn btn--primary" href={SOCIAL[0].href} target="_blank" rel="noopener" data-magnetic><Icon name="facebook" /> Facebook</a>
+      <a class="btn btn--ghost" href={SOCIAL[1].href} target="_blank" rel="noopener"><Icon name="instagram" /> Instagram</a>
+      <a class="btn btn--ghost" href="/formations/">Les formations <Icon name="arrow" /></a>
+    </div>
+  </PageHero>
+  <CTA />
+</Base>

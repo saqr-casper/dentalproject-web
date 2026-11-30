@@ -1,0 +1,73 @@
+---
+import Icon from './Icon.astro';
+import ProductCard from './ProductCard.astro';
+import { CATEGORIES, children, type Category, type Product } from '../data/catalog';
+interface Props {
+  products: Product[];
+  /** Categories offered as filter chips (each one also matches its subcategories). */
+  chips?: Category[];
+  search?: boolean;
+}
+const { products, chips = [], search = true } = Astro.props;
+const idsOf = (c: Category) => {
+  const out = [c.id];
+  const stack = [c.id];
+  while (stack.length) for (const k of children(stack.pop()!)) out.push(k.id), stack.push(k.id);
+  return out.join(' ');
+};
+const brands = [...new Set(products.map((p) => p.brand).filter(Boolean) as string[])].sort((a, b) => a.localeCompare(b, 'fr'));
+const chipList = chips.filter((c) => products.some((p) => p.cats.some((id) => idsOf(c).split(' ').includes(String(id)))));
+void CATEGORIES;
+---
+
+<div class="shop" data-shop>
+  <div class="shop__bar" data-reveal>
+    {
+      search && (
+        <label class="shop__search">
+          <Icon name="search" />
+          <input type="search" placeholder="Rechercher dans cette sélection…" data-f-q aria-label="Rechercher" />
+        </label>
+      )
+    }
+    {
+      brands.length > 1 && (
+        <select class="shop__select" data-f-brand aria-label="Marque">
+          <option value="">Toutes les marques</option>
+          {brands.map((b) => (
+            <option value={b}>{b}</option>
+          ))}
+        </select>
+      )
+    }
+    <select class="shop__select" data-f-sort aria-label="Trier">
+      <option value="default">Pertinence</option>
+      <option value="asc">Prix croissant</option>
+      <option value="desc">Prix décroissant</option>
+      <option value="name">Nom (A → Z)</option>
+    </select>
+    <label class="toggle"><input type="checkbox" data-f-stock /> <span>En stock</span></label>
+    <label class="toggle"><input type="checkbox" data-f-sale /> <span>En promotion</span></label>
+    <span class="shop__count" data-f-count aria-live="polite">{products.length} produits</span>
+  </div>
+  {
+    chipList.length > 1 && (
+      <div class="shop__chips" data-reveal>
+        {chipList.map((c) => (
+          <button type="button" class="fchip" data-f-cat={c.slug} data-ids={idsOf(c)} aria-pressed="false">
+            {c.name}
+          </button>
+        ))}
+      </div>
+    )
+  }
+  <div class="products shop__grid" data-shop-grid>
+    {products.map((p, i) => <ProductCard product={p} filterable index={i} delay={(i % 4) * 0.05} />)}
+  </div>
+  <p class="shop__none" data-f-none hidden>
+    Aucun produit ne correspond à ces critères. <a href="/contact-v2/">Contactez-nous</a> : notre équipe vous oriente vers le bon produit.
+  </p>
+  <div class="btn-row btn-row--center" style="margin-top:44px">
+    <button class="btn btn--ghost" type="button" data-f-more hidden>Afficher plus de produits <Icon name="chevron" /></button>
+  </div>
+</div>

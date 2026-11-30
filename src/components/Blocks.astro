@@ -1,0 +1,58 @@
+---
+/** Renders text blocks captured from the current site (headings, paragraphs, lists) as prose. */
+type Block = { t: string; x?: string; items?: string[]; rows?: string[][] };
+interface Props {
+  blocks: Block[];
+  /** Placeholders left in the source text, rewritten so nothing unfinished shows. */
+  fix?: [string, string][];
+}
+const { blocks, fix = [] } = Astro.props;
+const clean = (s: string) => fix.reduce((acc, [a, b]) => acc.split(a).join(b), s);
+// "Label : text" list items read better with the label in bold.
+const split = (s: string) => {
+  const m = clean(s).match(/^([^:]{2,60}) : (.+)$/);
+  return m ? { k: m[1], v: m[2] } : { k: '', v: clean(s) };
+};
+---
+
+<div class="prose prose--wide">
+  {
+    blocks.map((b) => {
+      if (b.t === 'h2' || b.t === 'h1') return <h2>{clean(b.x!)}</h2>;
+      if (/^h[3-6]$/.test(b.t)) return <h3>{clean(b.x!)}</h3>;
+      if (b.t === 'p' && /^\d+\.\s/.test(b.x!)) return <h3>{clean(b.x!)}</h3>;
+      if (b.t === 'p') return <p>{clean(b.x!)}</p>;
+      if (b.t === 'ul' || b.t === 'ol')
+        return (
+          <ul>
+            {b.items!.map((it) => {
+              const { k, v } = split(it);
+              return (
+                <li>
+                  {k && <strong>{k} : </strong>}
+                  {v}
+                </li>
+              );
+            })}
+          </ul>
+        );
+      if (b.t === 'table')
+        return (
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                {b.rows!.map((r) => (
+                  <tr>
+                    {r.map((cell) => (
+                      <td>{cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
+      return null;
+    })
+  }
+</div>

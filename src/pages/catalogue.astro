@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CTA from '../components/CTA.astro';
+import { CATALOGUE } from '../data/site';
+import { catBySlug, catHref, productsIn } from '../data/catalog';
+
+const pages = Array.from({ length: CATALOGUE.pages }, (_, i) => i + 1);
+const pdfAt = (n: number) => `${CATALOGUE.pdf}#page=${n}`;
+const size = '47 Mo';
+---
+
+<Base title="Catalogue" description="Le catalogue Dental Project 2024-2025 : 116 pages de matériel et consommable dentaire, à feuilleter en ligne ou à télécharger en PDF.">
+  <PageHero eyebrow={`${CATALOGUE.title} · ${CATALOGUE.pages} pages`} crumbs={[{ label: 'Catalogue' }]}>
+    <Fragment slot="title">Le catalogue <span class="serif">2024-2025</span></Fragment>
+    <p class="lead" data-reveal style="--d:.2s">
+      Une panoplie de produits et équipements, de l’unit dentaire aux instruments : feuilletez le catalogue page par page, ouvrez une section, ou
+      téléchargez-le en PDF.
+    </p>
+  </PageHero>
+
+  <section class="section" style="padding-top:0">
+    <div class="container catalogue">
+      <a class="catalogue__cover" href={CATALOGUE.pdf} target="_blank" rel="noopener" data-reveal>
+        <div data-tilt="6" style="perspective:1200px">
+          <img src="/img/catalogue/cover.webp" alt="Couverture du catalogue Dental Project 2024-2025" width="800" height="1131" data-tilt-target />
+        </div>
+      </a>
+      <div class="catalogue__toc">
+        <p class="eyebrow" data-reveal>Sommaire</p>
+        <ol class="toc">
+          {
+            CATALOGUE.sections.map((s, i) => {
+              const c = s.cat ? catBySlug(s.cat) : null;
+              return (
+                <li data-reveal style={`--d:${(i % 6) * 0.04}s`}>
+                  <a class="toc__page" href={pdfAt(s.page)} target="_blank" rel="noopener">
+                    <span>{s.label}</span>
+                    <i aria-hidden="true" />
+                    <b>p. {String(s.page).padStart(2, '0')}</b>
+                  </a>
+                  {c ? (
+                    <a class="toc__shop" href={catHref(c)} aria-label={`${s.label} : voir les produits en ligne`}>
+                      {productsIn(c.id).length} en ligne <Icon name="arrow-up-right" />
+                    </a>
+                  ) : (
+                    <a class="toc__shop" href="/formations/">
+                      Les formations <Icon name="arrow-up-right" />
+                    </a>
+                  )}
+                </li>
+              );
+            })
+          }
+        </ol>
+        <div class="btn-row" style="margin-top:32px" data-reveal>
+          <a class="btn btn--primary" href={CATALOGUE.pdf} download data-magnetic><Icon name="download" /> Télécharger le PDF ({size})</a>
+          <a class="btn btn--ghost" href="/shop/">Commander en ligne <Icon name="arrow" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-reveal>Feuilleter</p>
+          <h2 class="h2" data-split>Page après <span class="serif">page</span></h2>
+        </div>
+        <p data-reveal>Touchez une page pour l’ouvrir en grand dans le PDF.</p>
+      </div>
+    </div>
+    <div class="flip" data-reveal>
+      <div class="flip__track">
+        {
+          pages.map((n) => (
+            <a class="flip__page" href={pdfAt(n)} target="_blank" rel="noopener" aria-label={`Page ${n}`}>
+              <img src={`/img/catalogue/${String(n).padStart(3, '0')}.webp`} alt="" loading="lazy" decoding="async" width="300" height="424" />
+              <span>{n}</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</Base>

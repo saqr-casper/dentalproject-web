@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+import { CONTACT } from '../data/site';
+---
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="cta" data-reveal>
+      <div class="cta__grid">
+        <div>
+          <p class="eyebrow">Avez-vous des questions ?</p>
+          <h2 class="h2" data-split>Notre équipe est à <span class="serif">votre disposition</span></h2>
+          <p class="cta__lead">
+            Un projet d’installation, un équipement à choisir, une commande de consommables : l’équipe Dental Project aura le plaisir de répondre à toutes vos
+            questions.
+          </p>
+          <div class="btn-row" style="margin-top:32px">
+            <a class="btn btn--primary" href="/contact-v2/" data-magnetic>Nous écrire <Icon name="arrow" /></a>
+            <a class="btn btn--ghost" href="/catalogue/"><Icon name="book" /> Le catalogue 2024-2025</a>
+          </div>
+        </div>
+        <div class="cta__contact">
+          <a href={CONTACT.telHref}><span><small>Téléphone</small><strong>{CONTACT.tel}</strong></span><Icon name="phone" /></a>
+          <a href={CONTACT.savHref}><span><small>Service Après Vente</small><strong>{CONTACT.sav}</strong></span><Icon name="support" /></a>
+          <a href={`mailto:${CONTACT.email}`}><span><small>E-mail</small><strong>{CONTACT.email}</strong></span><Icon name="mail" /></a>
+          <a href={CONTACT.maps} target="_blank" rel="noopener"
+            ><span><small>{CONTACT.city}</small><strong>{CONTACT.street}</strong></span><Icon name="pin" /></a
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

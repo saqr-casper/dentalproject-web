@@ -1,0 +1,45 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import PageHero from '../../../../components/PageHero.astro';
+import Icon from '../../../../components/Icon.astro';
+import CTA from '../../../../components/CTA.astro';
+import { COLLEGE } from '../../../../data/site';
+import posts from '../../../../data/posts.json';
+
+// The site's one article, at its WordPress address. Its flyer no longer exists on the current site,
+// so the page points to the laser diploma of the current programme instead.
+export function getStaticPaths() {
+  return posts.filter((p) => p.path.startsWith('/2019/07/07/')).map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+const { post } = Astro.props as { post: (typeof posts)[number] };
+const laser = COLLEGE.programmes.find((p) => /laser/i.test(p.title))!;
+const date = new Date(post.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<Base title={post.title} description={`${post.title} – ${COLLEGE.partners}.`}>
+  <PageHero eyebrow={`${post.category} · ${date}`} crumbs={[{ label: 'Formations', href: '/formations/' }, { label: post.title }]}>
+    <Fragment slot="title">{post.title}</Fragment>
+    <p class="lead" data-reveal style="--d:.2s">
+      Le Diplôme Universitaire de Dentisterie Laser fait partie du {COLLEGE.title.charAt(0).toLowerCase() + COLLEGE.title.slice(1)} ({COLLEGE.partners}).
+    </p>
+  </PageHero>
+
+  <section class="section" style="padding-top:0">
+    <div class="container split">
+      <div class="split__media split__media--paper" data-reveal>
+        <img src={laser.image} alt={`Affiche : ${laser.title}`} loading="lazy" />
+      </div>
+      <div class="split__text">
+        <p class="eyebrow" data-reveal>Infos et inscription</p>
+        <h2 class="h2" data-split>Dental <span class="serif">College</span></h2>
+        <div class="btn-row" style="margin-top:28px" data-reveal>
+          <a class="btn btn--primary" href={`mailto:${COLLEGE.email}`} data-magnetic><Icon name="mail" /> {COLLEGE.email}</a>
+        </div>
+        <p class="muted" data-reveal style="margin-top:18px">{COLLEGE.phones.join(' · ')}</p>
+        <a class="link-arrow" href="/formations/" style="margin-top:28px;display:inline-flex">Tous les diplômes universitaires <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</Base>

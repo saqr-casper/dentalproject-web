@@ -1,0 +1,179 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import CTA from '../../components/CTA.astro';
+import { CONTACT } from '../../data/site';
+import { PRODUCTS, catHref, mainCategory, money, priceLabel, productHref, productsIn, trail, type Product } from '../../data/catalog';
+
+export function getStaticPaths() {
+  return PRODUCTS.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+const { product: p } = Astro.props as { product: Product };
+const cat = mainCategory(p);
+const crumbs = cat ? trail(cat) : [];
+const price = priceLabel(p);
+const related = cat ? productsIn(cat.id).filter((x) => x.id !== p.id && x.images.length).slice(0, 4) : [];
+const url = new URL(productHref(p), Astro.site).href;
+const description = p.excerpt || `${p.name} – disponible chez Dental Project, vente du matériel et consommable dentaire à Casablanca.`;
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: p.name,
+  image: p.images.map((i) => new URL(i.src, Astro.site).href),
+  description,
+  ...(p.brand ? { brand: { '@type': 'Brand', name: p.brand } } : {}),
+  ...(p.sku ? { sku: p.sku } : {}),
+  ...(p.price
+    ? {
+        offers: {
+          '@type': 'Offer',
+          priceCurrency: 'MAD',
+          price: p.price,
+          availability: p.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+          url,
+        },
+      }
+    : {}),
+};
+---
+
+<Base title={p.name} description={description} image={p.images[0]?.src}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <section class="pdp">
+    <div class="container">
+      <nav class="crumbs" aria-label="Fil d’Ariane">
+        <a href="/">Accueil</a>
+        <span aria-hidden="true">/</span>
+        <a href="/shop/">Produits</a>
+        {
+          crumbs.map((c) => (
+            <>
+              <span aria-hidden="true">/</span>
+              <a href={catHref(c)}>{c.name}</a>
+            </>
+          ))
+        }
+      </nav>
+
+      <div class="pdp__grid">
+        <div class="pdp__media" data-gallery>
+          <div data-tilt="5" style="perspective:1200px">
+            <div class="product__stage" data-tilt-target>
+              {p.onSale && p.regular && <span class="flag flag--sale pdp__flag">Promo</span>}
+              {p.images[0] ? <img src={p.images[0].src} alt={p.images[0].alt} data-gallery-main /> : <span class="pcard__empty"><Icon name="tooth" /></span>}
+            </div>
+          </div>
+          {
+            p.images.length > 1 && (
+              <div class="thumbs">
+                {p.images.map((im, i) => (
+                  <button type="button" data-thumb={im.src} aria-current={i === 0 ? 'true' : 'false'} aria-label={`Image ${i + 1}`}>
+                    <img src={im.src} alt="" loading="lazy" />
+                  </button>
+                ))}
+              </div>
+            )
+          }
+        </div>
+
+        <div class="pdp__info" data-buy>
+          {cat && <div class="product__kicker">{cat.name}</div>}
+          <h1 class="pdp__title">{p.name}</h1>
+          <div class="pdp__meta">
+            {p.brand && <span class="chip">{p.brand}</span>}
+            <span class:list={['stock', { 'stock--out': !p.inStock }]}>{p.inStock ? 'En stock' : 'Épuisé'}</span>
+            {p.sku && <span class="chip">Réf. {p.sku}</span>}
+          </div>
+          <div class="pdp__price">
+            {p.regular && <s>{money(p.regular)}</s>}
+            {price ? <strong>{price}</strong> : <strong class="pdp__ask">Prix sur demande</strong>}
+            <small>{price ? 'Service de livraison · paiement sécurisé' : 'Nous consulter pour un devis'}</small>
+          </div>
+
+          {p.short && <div class="rich pdp__short" set:html={p.short} />}
+
+          {
+            p.options.map((o) => (
+              <label class="field pdp__option">
+                <span>{o.name}</span>
+                <select data-option>
+                  {o.values.map((v) => (
+                    <option value={v}>{v}</option>
+                  ))}
+                </select>
+              </label>
+            ))
+          }
+
+          <div class="pdp__buy">
+            <div class="stepper" data-stepper>
+              <button type="button" data-step="-1" aria-label="Moins">−</button>
+              <input value="1" inputmode="numeric" data-qty aria-label="Quantité" />
+              <button type="button" data-step="1" aria-label="Plus">+</button>
+            </div>
+            <button
+              class="btn btn--primary"
+              type="button"
+              data-quote-add={p.slug}
+              data-quote-name={p.name}
+              data-quote-img={p.images[0]?.src ?? ''}
+              data-quote-href={productHref(p)}
+              data-quote-price={p.price ?? ''}
+              data-magnetic
+            >
+              {price ? 'Ajouter au panier' : 'Ajouter à ma demande de devis'} <Icon name="bag" />
+            </button>
+          </div>
+          <a class="btn btn--ghost pdp__wa" href={CONTACT.telHref}><Icon name="phone" /> Une question ? Appelez-nous : {CONTACT.tel}</a>
+
+          <ul class="pdp__promises">
+            <li><Icon name="truck" /> Service de livraison</li>
+            <li><Icon name="return" /> Satisfait ou remboursé</li>
+            <li><Icon name="handshake" /> Fournisseurs confirmés · Service Après Vente</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {
+    p.desc && (
+      <section class="section section--tight pdp__desc">
+        <div class="container">
+          <p class="eyebrow" data-reveal>Description</p>
+          <div class="rich prose prose--wide" set:html={p.desc} />
+        </div>
+      </section>
+    )
+  }
+
+  {
+    related.length > 0 && cat && (
+      <section class="section section--tight">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow" data-reveal>Dans la même catégorie</p>
+              <h2 class="h2" data-split>
+                {cat.name}
+              </h2>
+            </div>
+            <p data-reveal>
+              <a class="link-arrow" href={catHref(cat)}>
+                Voir toute la catégorie <Icon name="arrow" />
+              </a>
+            </p>
+          </div>
+          <div class="products">
+            {related.map((r, i) => (
+              <ProductCard product={r} delay={i * 0.06} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <CTA />
+</Base>

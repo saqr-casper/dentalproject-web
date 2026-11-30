@@ -1,0 +1,303 @@
+[
+ {
+  "id": 398,
+  "name": "Accessoires",
+  "slug": "accessoires",
+  "parent": 238,
+  "path": "/product-category/usage-unique-et-accessoires/accessoires"
+ },
+ {
+  "id": 334,
+  "name": "Accessoires d’équipement",
+  "slug": "accessoires-dequipement",
+  "parent": 231,
+  "path": "/product-category/petit-equipement/accessoires-dequipement"
+ },
+ {
+  "id": 237,
+  "name": "Accessoires Nichrominox",
+  "slug": "accessoires-nichro",
+  "parent": 0,
+  "path": "/product-category/accessoires-nichro"
+ },
+ {
+  "id": 293,
+  "name": "Aspiration",
+  "slug": "aspiration",
+  "parent": 230,
+  "path": "/product-category/compresseur-et-aspiration/aspiration"
+ },
+ {
+  "id": 294,
+  "name": "Compresseur",
+  "slug": "compresseur",
+  "parent": 230,
+  "path": "/product-category/compresseur-et-aspiration/compresseur"
+ },
+ {
+  "id": 230,
+  "name": "Compresseur et Aspiration",
+  "slug": "compresseur-et-aspiration",
+  "parent": 0,
+  "path": "/product-category/compresseur-et-aspiration"
+ },
+ {
+  "id": 593,
+  "name": "COVID-19",
+  "slug": "covid-19",
+  "parent": 0,
+  "path": "/product-category/covid-19"
+ },
+ {
+  "id": 616,
+  "name": "Dentisterie digitale",
+  "slug": "dentisterie-digitale",
+  "parent": 0,
+  "path": "/product-category/dentisterie-digitale"
+ },
+ {
+  "id": 323,
+  "name": "Détartreur",
+  "slug": "detartreur",
+  "parent": 231,
+  "path": "/product-category/petit-equipement/detartreur"
+ },
+ {
+  "id": 396,
+  "name": "Distributeur",
+  "slug": "distributeur",
+  "parent": 238,
+  "path": "/product-category/usage-unique-et-accessoires/distributeur"
+ },
+ {
+  "id": 239,
+  "name": "Empreinte",
+  "slug": "empreinte",
+  "parent": 0,
+  "path": "/product-category/empreinte"
+ },
+ {
+  "id": 236,
+  "name": "Endodontie",
+  "slug": "endodontie",
+  "parent": 0,
+  "path": "/product-category/endodontie"
+ },
+ {
+  "id": 302,
+  "name": "Endodontie",
+  "slug": "endo",
+  "parent": 231,
+  "path": "/product-category/petit-equipement/endo"
+ },
+ {
+  "id": 485,
+  "name": "Fraise carbure",
+  "slug": "fraise-carbure",
+  "parent": 235,
+  "path": "/product-category/fraise-et-polissage/fraise-carbure"
+ },
+ {
+  "id": 463,
+  "name": "Fraise diamanté",
+  "slug": "fraise",
+  "parent": 235,
+  "path": "/product-category/fraise-et-polissage/fraise"
+ },
+ {
+  "id": 235,
+  "name": "Fraise et Polissage",
+  "slug": "fraise-et-polissage",
+  "parent": 0,
+  "path": "/product-category/fraise-et-polissage"
+ },
+ {
+  "id": 486,
+  "name": "Fraise laboratoire",
+  "slug": "fraise-laboratoire",
+  "parent": 235,
+  "path": "/product-category/fraise-et-polissage/fraise-laboratoire"
+ },
+ {
+  "id": 234,
+  "name": "Hygiène et Désinféction",
+  "slug": "hygiene-et-desinfection",
+  "parent": 0,
+  "path": "/product-category/hygiene-et-desinfection"
+ },
+ {
+  "id": 233,
+  "name": "Implantologie et Chirurgie",
+  "slug": "implantologie-et-chirurgie",
+  "parent": 0,
+  "path": "/product-category/implantologie-et-chirurgie"
+ },
+ {
+  "id": 350,
+  "name": "Implantologie et Chirurgie",
+  "slug": "implantologie-et-chirurgie-accessoires-nichro",
+  "parent": 237,
+  "path": "/product-category/accessoires-nichro/implantologie-et-chirurgie-accessoires-nichro"
+ },
+ {
+  "id": 240,
+  "name": "Instruments",
+  "slug": "instruments",
+  "parent": 0,
+  "path": "/product-category/instruments"
+ },
+ {
+  "id": 319,
+  "name": "Lampe",
+  "slug": "lampe",
+  "parent": 231,
+  "path": "/product-category/petit-equipement/lampe"
+ },
+ {
+  "id": 227,
+  "name": "Lasers",
+  "slug": "lasers",
+  "parent": 0,
+  "path": "/product-category/lasers"
+ },
+ {
+  "id": 348,
+  "name": "Les supports d’endodontie",
+  "slug": "les-supports-dendodontie",
+  "parent": 237,
+  "path": "/product-category/accessoires-nichro/les-supports-dendodontie"
+ },
+ {
+  "id": 347,
+  "name": "Les supports de fraises haute performance",
+  "slug": "les-supports-de-fraises-haute-performance",
+  "parent": 237,
+  "path": "/product-category/accessoires-nichro/les-supports-de-fraises-haute-performance"
+ },
+ {
+  "id": 623,
+  "name": "Megagen Implant",
+  "slug": "megagen-implant",
+  "parent": 350,
+  "path": "/product-category/accessoires-nichro/implantologie-et-chirurgie-accessoires-nichro/megagen-implant"
+ },
+ {
+  "id": 226,
+  "name": "Microscope et Loupes",
+  "slug": "microscope-et-loupes",
+  "parent": 0,
+  "path": "/product-category/microscope-et-loupes"
+ },
+ {
+  "id": 331,
+  "name": "Mobilier",
+  "slug": "mobilier",
+  "parent": 231,
+  "path": "/product-category/petit-equipement/mobilier"
+ },
+ {
+  "id": 427,
+  "name": "Modèle",
+  "slug": "modele",
+  "parent": 238,
+  "path": "/product-category/usage-unique-et-accessoires/modele"
+ },
+ {
+  "id": 231,
+  "name": "Petit équipement",
+  "slug": "petit-equipement",
+  "parent": 0,
+  "path": "/product-category/petit-equipement"
+ },
+ {
+  "id": 349,
+  "name": "Photo intra-buccale",
+  "slug": "photo-intra-buccale",
+  "parent": 237,
+  "path": "/product-category/accessoires-nichro/photo-intra-buccale"
+ },
+ {
+  "id": 462,
+  "name": "Polissage",
+  "slug": "polissage",
+  "parent": 235,
+  "path": "/product-category/fraise-et-polissage/polissage"
+ },
+ {
+  "id": 229,
+  "name": "Radiologie",
+  "slug": "radiologie",
+  "parent": 0,
+  "path": "/product-category/radiologie"
+ },
+ {
+  "id": 351,
+  "name": "Rangement et Ergonomie",
+  "slug": "rangement-et-ergonomie",
+  "parent": 237,
+  "path": "/product-category/accessoires-nichro/rangement-et-ergonomie"
+ },
+ {
+  "id": 332,
+  "name": "Rotatif",
+  "slug": "rotatif",
+  "parent": 231,
+  "path": "/product-category/petit-equipement/rotatif"
+ },
+ {
+  "id": 340,
+  "name": "Scialytique",
+  "slug": "scialytique",
+  "parent": 231,
+  "path": "/product-category/petit-equipement/scialytique"
+ },
+ {
+  "id": 335,
+  "name": "Sédation",
+  "slug": "sedation",
+  "parent": 231,
+  "path": "/product-category/petit-equipement/sedation"
+ },
+ {
+  "id": 228,
+  "name": "Stérilisation",
+  "slug": "sterilisation",
+  "parent": 0,
+  "path": "/product-category/sterilisation"
+ },
+ {
+  "id": 232,
+  "name": "Tokuyama Dental",
+  "slug": "tokuyama-dental",
+  "parent": 0,
+  "path": "/product-category/tokuyama-dental"
+ },
+ {
+  "id": 15,
+  "name": "Uncategorized",
+  "slug": "uncategorized",
+  "parent": 0,
+  "path": "/product-category/uncategorized"
+ },
+ {
+  "id": 225,
+  "name": "Unit Dentaire",
+  "slug": "unit-dentaire",
+  "parent": 0,
+  "path": "/product-category/unit-dentaire"
+ },
+ {
+  "id": 397,
+  "name": "Usage Unique",
+  "slug": "usage-unique",
+  "parent": 238,
+  "path": "/product-category/usage-unique-et-accessoires/usage-unique"
+ },
+ {
+  "id": 238,
+  "name": "Usage Unique et Accessoires",
+  "slug": "usage-unique-et-accessoires",
+  "parent": 0,
+  "path": "/product-category/usage-unique-et-accessoires"
+ }
+]

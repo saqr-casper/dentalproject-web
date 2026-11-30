@@ -1,0 +1,63 @@
+---
+import Icon from './Icon.astro';
+import { mainCategory, money, priceLabel, productHref, type Product } from '../data/catalog';
+interface Props {
+  product: Product;
+  delay?: number;
+  /** Data attributes the shop filters read (boutique and category pages). */
+  filterable?: boolean;
+  index?: number;
+}
+const { product: p, delay = 0, filterable = false, index = 0 } = Astro.props;
+const cat = mainCategory(p);
+const price = priceLabel(p);
+const img = p.images[0];
+const data = filterable
+  ? {
+      'data-item': '',
+      'data-name': `${p.name} ${p.brand ?? ''} ${cat?.name ?? ''}`.toLowerCase(),
+      'data-cats': p.cats.join(' '),
+      'data-brand': p.brand ?? '',
+      'data-price': String(p.price ?? p.range?.[0] ?? 0),
+      'data-sale': p.onSale && p.regular ? '1' : '0',
+      'data-stock': p.inStock ? '1' : '0',
+      'data-order': String(index),
+    }
+  : {};
+---
+
+<article class="pcard" data-reveal style={`--d:${delay}s`} {...data}>
+  <div data-tilt="8">
+    <div class="pcard__media" data-tilt-target>
+      {p.brand && <span class="pcard__tag">{p.brand}</span>}
+      <span class="pcard__flags">
+        {p.onSale && p.regular && <span class="flag flag--sale">Promo</span>}
+        {!p.inStock && <span class="flag flag--out">Épuisé</span>}
+      </span>
+      {img ? <img src={img.src} alt={img.alt} loading="lazy" decoding="async" /> : <span class="pcard__empty"><Icon name="tooth" /></span>}
+      <a class="pcard__hit" href={productHref(p)} tabindex="-1" aria-hidden="true"></a>
+    </div>
+  </div>
+  <div class="pcard__body">
+    {cat && <div class="pcard__kicker">{cat.name}</div>}
+    <h3 class="pcard__title"><a href={productHref(p)}>{p.name}</a></h3>
+    <div class="pcard__foot">
+      <span class="pcard__price">
+        {p.regular && <s>{money(p.regular)}</s>}
+        {price ?? <em>Prix sur demande</em>}
+      </span>
+      <button
+        class="pcard__add"
+        type="button"
+        data-quote-add={p.slug}
+        data-quote-name={p.name}
+        data-quote-img={img?.src ?? ''}
+        data-quote-href={productHref(p)}
+        data-quote-price={p.price ?? ''}
+        aria-label={`Ajouter ${p.name} à mon panier`}
+      >
+        <Icon name="plus" />
+      </button>
+    </div>
+  </div>
+</article>

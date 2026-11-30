@@ -1,0 +1,425 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ProductCard from '../components/ProductCard.astro';
+import CategoryCard from '../components/CategoryCard.astro';
+import CTA from '../components/CTA.astro';
+import { APPS, BANNERS, BRANDS, CATALOGUE, CERTIFICATION, COLLEGE, SERVICES, SLIDES } from '../data/site';
+import { CONSUMABLES, EQUIPMENT, PRODUCTS, bySlug, catBySlug } from '../data/catalog';
+import { FACTS, LETTER, MISSION } from '../data/about';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+
+// The scroll-scrubbed film appears once its frames exist (scripts/make_film.py makes them).
+const hasFilm = existsSync(join(process.cwd(), 'public/media/film/manifest.json'));
+
+// The current home page's three product tabs, in their order.
+const TABS = [
+  {
+    id: 'top',
+    label: 'Top produits',
+    items: ['aoralscan-lync-scanner-intraoral', 'n2-le-fauteuil-de-premiere-classe', 'aoralscan-elite-scanner-intraoral', 'anyridge', 'aoralscan-l', 'accufab-cel-imprimante-3d-dentaire', 'aoralscan-3-wireless', 'diplomat-adept-da270'],
+  },
+  {
+    id: 'new',
+    label: 'Nouveautés',
+    items: ['aoralscan-lync-scanner-intraoral', 'n2-le-fauteuil-de-premiere-classe', 'aoralscan-elite-scanner-intraoral', 'kit-complet-anyridge', 'kit-standard-anyridge', 'kit-chirurgical-st', 'st-implant', 'anyridge'],
+  },
+  { id: 'promo', label: 'Promotions', items: PRODUCTS.filter((p) => p.onSale && p.regular).map((p) => p.slug) },
+  // The home page's three product rows.
+  { id: 'tokuyama', label: 'Tokuyama Dental', items: ['palfique-omnichroma', 'estelite-alpha', 'palfique-asteria-syringe-essential-kit', 'palfique-lx5'] },
+  { id: 'units', label: 'Unit Dentaire', items: ['diplomat-adept-da270', 'diplomat-adept-da170', 'diplomat-consul-dc170', 'n2-le-fauteuil-de-premiere-classe'] },
+  {
+    id: 'sterilisation',
+    label: 'Stérilisation',
+    items: ['eurosafe-60-le-thermodesinfecteur-a-la-fois-efficace-et-efficient', 'aquafilter', 'euroseal-2001-plus', 'autoclave-dentaire-e10'],
+  },
+].map((t) => ({ ...t, products: t.items.map((s) => PRODUCTS.find((p) => p.slug === s)).filter((p) => p !== undefined) }));
+const scanner = bySlug('aoralscan-3-wireless');
+const families = [
+  { id: 'equipements', label: 'Équipements', cats: EQUIPMENT.map(catBySlug) },
+  { id: 'consommables', label: 'Consommables', cats: CONSUMABLES.map(catBySlug) },
+];
+const serviceIcons = SERVICES.map((s) => s.icon);
+---
+
+<Base>
+  <link slot="head" rel="preload" href={scanner.images[0]?.src} as="image" />
+
+  <!-- The pinned 3D stage: hero → anatomy → assembly → outro, all on one scroll. -->
+  <section class="stage" data-stage aria-label="Dental Project">
+    <div class="stage__pin" data-pin>
+      <div class="stage__bg"></div>
+      <div class="stage__grid"></div>
+      <canvas class="stage__canvas" data-canvas aria-hidden="true"></canvas>
+      <img class="stage__fallback" src={scanner.images[0]?.src} alt="Scanner intra-oral Aoralscan 3 Wireless de Shining 3D" />
+      <div class="stage__vignette"></div>
+      <svg class="stage__lines" data-lines aria-hidden="true"></svg>
+
+      <div class="beat beat--hero" data-beat="-1,0.19">
+        <div class="container">
+          <div>
+            <p class="eyebrow">Dental Project · Casablanca</p>
+            <h1 class="display display--long">Matériel et consommable <span class="serif">dentaire</span></h1>
+            <p class="lead">
+              Dentisterie digitale, units, stérilisation, lasers, implantologie et consommables : l’équipe Dental Project vous accompagne dans les différentes
+              étapes de votre projet.
+            </p>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="/shop/" data-magnetic>Voir les produits <Icon name="arrow" /></a>
+              <a class="btn btn--ghost" href="/catalogue/"><Icon name="book" /> Le catalogue 2024-2025</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="beat beat--title" data-beat="0.24,0.8">
+        <p class="eyebrow" style="justify-content:center">Shining 3D · Aoralscan 3 Wireless</p>
+        <h2 class="h2">Anatomie d’une empreinte <span class="serif">numérique</span></h2>
+      </div>
+
+      <div class="callout" data-callout="tip" data-side="left" data-at="0.4">
+        <span class="callout__k">01 · Embout</span>
+        <h3>Autoclavable 100 fois</h3>
+        <p>Chauffé en 40 secondes contre la buée, en deux tailles : adulte et pédiatrique.</p>
+      </div>
+      <div class="callout" data-callout="window" data-side="right" data-at="0.46">
+        <span class="callout__k">02 · Numérisation</span>
+        <h3>Lumière structurée</h3>
+        <p>Sans contact : un champ de 16 × 12 mm et une profondeur de −2 à 20 mm.</p>
+      </div>
+      <div class="callout" data-callout="optics" data-side="left" data-at="0.52">
+        <span class="callout__k">03 · Précision</span>
+        <h3>30 % plus rapide</h3>
+        <p>Et des résultats 30 % plus précis que la génération précédente.</p>
+      </div>
+      <div class="callout" data-callout="body" data-side="right" data-at="0.58">
+        <span class="callout__k">04 · Sans fil</span>
+        <h3>Wi-Fi 6</h3>
+        <p>Une transmission rapide et stable jusqu’à 5 m, dans un corps ergonomique de 330 g.</p>
+      </div>
+      <div class="callout" data-callout="battery" data-side="left" data-at="0.64">
+        <span class="callout__k">05 · Autonomie</span>
+        <h3>2 heures</h3>
+        <p>De balayage continu par charge, avec 3 batteries et un hub de charge.</p>
+      </div>
+
+      <div class="beat beat--caption" data-beat="0.79,0.9">
+        <p class="eyebrow" style="justify-content:center">Maxillaire + mandibulaire + occlusion</p>
+        <p class="h3">Un cas complet en <span class="serif">2 minutes*</span></p>
+        <p class="beat__note">* Selon la situation clinique.</p>
+      </div>
+
+      <div class="beat beat--outro" data-beat="0.9,2">
+        <div class="container">
+          <div>
+            <p class="eyebrow">Certifié {CERTIFICATION.label}</p>
+            <h2 class="h1">Nous nous engageons pour vous <span class="serif">jusqu’au bout</span></h2>
+            <div class="btn-row" style="margin-top:36px">
+              <a class="btn btn--primary" href="/product-category/dentisterie-digitale/" data-magnetic>La dentisterie digitale <Icon name="arrow" /></a>
+              <a class="btn btn--ghost" href="/product/aoralscan-3-wireless/">Aoralscan 3 Wireless</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage__hint" data-hint data-beat="-1,0.15" aria-hidden="true">
+        <span class="stage__hint-pill">
+          <span class="hint-fine">Glissez pour faire pivoter · Cliquez pour ouvrir</span>
+          <span class="hint-touch">Glissez pour pivoter · Touchez pour ouvrir</span>
+        </span>
+      </div>
+
+      <div class="scroll-cue" data-beat="-1,0.08" aria-hidden="true"><span>Défiler</span><i></i></div>
+      <div class="stage__progress" data-progress></div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-label="Nos partenaires">
+    <div class="marquee__track">
+      {
+        [0, 1].map((k) => (
+          <div class="marquee__group" aria-hidden={k === 1 ? 'true' : undefined}>
+            {BRANDS.map((b) => (
+              <span class="marquee__item">{b}</span>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Présentation -->
+  <section class="section" id="presentation">
+    <div class="container">
+      <div class="intro">
+        <div>
+          <p class="eyebrow" data-reveal><span class="num">01</span> {LETTER.greeting}</p>
+          <h2 class="h2" data-split>Les meilleures solutions pour vos patients les plus <span class="serif">exigeants</span></h2>
+        </div>
+        <div class="intro__text">
+          <p data-reveal style="--d:.1s">{LETTER.text}</p>
+          <p data-reveal style="--d:.2s">{MISSION[0].text}</p>
+          <div class="btn-row" data-reveal style="--d:.3s">
+            <a class="btn btn--ghost" href="/about/">Notre présentation <Icon name="arrow" /></a>
+          </div>
+        </div>
+      </div>
+      <div class="facts">
+        {
+          FACTS.map((f, i) => (
+            <div class="fact" data-reveal style={`--d:${i * 0.08}s`}>
+              <div class="fact__value">{f.value}</div>
+              <div class="fact__label">{f.label}</div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Une sélection des produits -->
+  <section class="section" style="padding-top:0">
+    <div class="container" data-tabs>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-reveal><span class="num">02</span> Une sélection des produits</p>
+          <h2 class="h2" data-split>Du scanner intra-oral au <span class="serif">composite</span></h2>
+        </div>
+        <p data-reveal>Les produits mis en avant par Dental Project, de la dentisterie digitale à la stérilisation. Ajoutez-les au panier en un clic.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Sélection Dental Project" data-reveal>
+        {
+          TABS.filter((t) => t.products.length).map((t, i) => (
+            <button type="button" role="tab" data-tab={t.id} aria-selected={i === 0 ? 'true' : 'false'}>
+              {t.label}
+            </button>
+          ))
+        }
+      </div>
+      {
+        TABS.filter((t) => t.products.length).map((t, i) => (
+          <div class="tabpane" data-pane={t.id} hidden={i > 0} role="tabpanel">
+            <div class="products">
+              {t.products.map((p, k) => (
+                <ProductCard product={p!} delay={(k % 4) * 0.06} />
+              ))}
+            </div>
+          </div>
+        ))
+      }
+      <div class="btn-row btn-row--center" style="margin-top:40px">
+        <a class="btn btn--ghost" href="/shop/">Tous les produits <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  {
+    hasFilm && (
+      <>
+        <div class="reel-fade reel-fade--in" aria-hidden="true" />
+        <section class="reel" data-film="/media/film" data-curve="0:0,0.2:0.17,0.27:0.31,0.5:0.47,0.68:0.62,1:1" aria-label="Le scanner, en mouvement">
+          <div class="reel__pin">
+            <canvas class="reel__canvas" data-film-canvas aria-hidden="true" />
+            <img class="reel__poster" src="/media/film/poster.jpg" alt="" aria-hidden="true" />
+            <div class="reel__shade" />
+            <div class="reel__head" data-beat="-1,0.16">
+              <p class="eyebrow">Dentisterie digitale · en mouvement</p>
+              <h2 class="h2">
+                L’empreinte, enfin <span class="serif">numérique</span>
+              </h2>
+            </div>
+            <div class="reel__end" data-beat="0.7,2">
+              <p class="eyebrow">Shining 3D · Aoralscan 3 Wireless</p>
+              <h2 class="h2">
+                Numérisez <span class="serif">sans limites</span>
+              </h2>
+              <div class="btn-row">
+                <a class="btn btn--primary" href="/product/aoralscan-3-wireless/" data-magnetic>
+                  Découvrir le scanner <Icon name="arrow" />
+                </a>
+              </div>
+            </div>
+            <div class="reel__rail" aria-hidden="true">
+              <i data-rail />
+            </div>
+            <div class="reel__loading" aria-hidden="true">
+              <i data-loading />
+            </div>
+          </div>
+        </section>
+        <div class="reel-fade reel-fade--out" aria-hidden="true" />
+      </>
+    )
+  }
+
+  <!-- À la une -->
+  <section class="section section--band">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-reveal><span class="num">03</span> À la une</p>
+          <h2 class="h2" data-split>Les offres du <span class="serif">moment</span></h2>
+        </div>
+        <p data-reveal>Implantologie Megagen, lasers Doctor Smile, fraises stériles, composites Tokuyama et un pack nouvelle installation.</p>
+      </div>
+      <div class="spots">
+        {
+          BANNERS.map((b, i) => (
+            <a class="spot" href={b.href} data-reveal style={`--d:${i * 0.06}s`}>
+              <span class="spot__media">
+                <img src={b.image} alt="" loading="lazy" decoding="async" width="270" height="185" />
+              </span>
+              <span class="spot__body">
+                <small>{b.kicker}</small>
+                <strong>{b.title}</strong>
+                <span class="link-arrow">
+                  Découvrir <Icon name="arrow" />
+                </span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+      <div class="offers" style="margin-top:18px">
+        {
+          SLIDES.map((o, i) => (
+            <a class="offer" href={o.href} data-reveal style={`--d:${(i % 3) * 0.06}s`}>
+              <span class="offer__media">
+                <img src={o.image} alt="" loading="lazy" decoding="async" />
+              </span>
+              <span class="offer__body">
+                <small>{o.kicker}</small>
+                <strong>{o.title}</strong>
+                <span class="link-arrow">
+                  Découvrir <Icon name="arrow" />
+                </span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Catégories -->
+  <section class="section">
+    <div class="container" data-tabs>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-reveal><span class="num">04</span> Catégories</p>
+          <h2 class="h2" data-split>Tout pour le cabinet, <span class="serif">en un lieu</span></h2>
+        </div>
+        <p data-reveal>{PRODUCTS.length} produits en ligne, classés comme dans le catalogue : de l’unit dentaire aux instruments.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Familles de produits" data-reveal>
+        {
+          families.map((f, i) => (
+            <button type="button" role="tab" data-tab={f.id} aria-selected={i === 0 ? 'true' : 'false'}>
+              {f.label}
+            </button>
+          ))
+        }
+      </div>
+      {
+        families.map((f, i) => (
+          <div class="tabpane" data-pane={f.id} hidden={i > 0} role="tabpanel">
+            <div class="ccards ccards--small">
+              {f.cats.map((c, k) => (
+                <CategoryCard category={c} delay={(k % 4) * 0.05} />
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Nos services -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-reveal><span class="num">05</span> Nos services</p>
+          <h2 class="h2" data-split>Bien plus qu’une <span class="serif">boutique</span></h2>
+        </div>
+        <p data-reveal>Du conseil à l’installation, de la formation au Service Après Vente : l’équipe Dental Project vous accompagne au quotidien.</p>
+      </div>
+      <div class="pillars pillars--5">
+        {
+          SERVICES.map((s, i) => (
+            <div class="card" data-reveal style={`--d:${i * 0.08}s`}>
+              <span class="card__num">0{i + 1}</span>
+              <div class="card__icon">
+                <Icon name={serviceIcons[i]} />
+              </div>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalogue et formations -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-reveal><span class="num">06</span> Catalogue et formations</p>
+          <h2 class="h2" data-split>Restez au cœur de la <span class="serif">dentisterie</span></h2>
+        </div>
+      </div>
+      <article class="news" data-reveal>
+        <a class="news__media news__media--book" href="/catalogue/">
+          <img src="/img/catalogue/cover.webp" alt="Couverture du catalogue Dental Project 2024-2025" loading="lazy" width="800" height="1131" />
+        </a>
+        <div class="news__body">
+          <div class="news__meta">
+            <span class="chip"><Icon name="book" /> {CATALOGUE.pages} pages</span>
+            <span class="chip"><Icon name="download" /> PDF</span>
+          </div>
+          <h3 class="h3">{CATALOGUE.title}</h3>
+          <p class="muted" style="margin-top:14px">
+            {LETTER.text.split('…')[1]?.trim()}
+          </p>
+          <div class="btn-row" style="margin-top:24px">
+            <a class="btn btn--primary" href="/catalogue/" data-magnetic>Feuilleter le catalogue <Icon name="arrow" /></a>
+          </div>
+        </div>
+      </article>
+      <div class="posts" style="margin-top:18px">
+        <article class="post" data-reveal>
+          <div class="post__num">Formations</div>
+          <h3>{COLLEGE.title}</h3>
+          <p>{COLLEGE.programmes.length} programmes avec {COLLEGE.partners} : implantologie, dentisterie digitale, laser, esthétique, endodontie…</p>
+          <a class="link-arrow" href="/formations/">Les diplômes universitaires <Icon name="arrow" /></a>
+        </article>
+        <article class="post" data-reveal style="--d:.08s">
+          <div class="post__num">Application mobile</div>
+          <h3>Dental Project dans votre poche</h3>
+          <p>Consultez le catalogue, recherchez un produit, passez et suivez vos commandes depuis l’application.</p>
+          <a class="link-arrow" href={APPS[0].href} target="_blank" rel="noopener">{APPS.map((a) => a.name).join(' · ')} <Icon name="arrow" /></a>
+        </article>
+        <article class="post" data-reveal style="--d:.16s">
+          <div class="post__num">Certification</div>
+          <h3>{CERTIFICATION.label}</h3>
+          <p>Dental Project est certifiée {CERTIFICATION.label} par {CERTIFICATION.body}.</p>
+          <a class="link-arrow" href="/about/">Notre présentation <Icon name="arrow" /></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+
+  <script>
+    import { mountScannerStage } from '../scripts/scanner-scene';
+    import { mountFilm } from '../scripts/film-scroll';
+    const stage = document.querySelector<HTMLElement>('[data-stage]');
+    if (stage) mountScannerStage(stage);
+    const film = document.querySelector<HTMLElement>('[data-film]');
+    if (film) mountFilm(film);
+  </script>
+</Base>

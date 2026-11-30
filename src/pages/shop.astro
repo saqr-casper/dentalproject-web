@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Shop from '../components/Shop.astro';
+import CategoryCard from '../components/CategoryCard.astro';
+import CTA from '../components/CTA.astro';
+import { CONSUMABLES, EQUIPMENT, PRODUCTS, catBySlug, sortProducts } from '../data/catalog';
+
+const roots = [...EQUIPMENT, ...CONSUMABLES].map(catBySlug);
+const products = sortProducts(PRODUCTS);
+---
+
+<Base title="Produits" description={`Le catalogue en ligne de Dental Project : ${products.length} produits, du matériel aux consommables dentaires.`}>
+  <PageHero eyebrow={`Catalogue en ligne · ${products.length} produits`} crumbs={[{ label: 'Produits' }]}>
+    <Fragment slot="title">Matériel et consommable <span class="serif">dentaire</span></Fragment>
+    <p class="lead" data-reveal style="--d:.2s">
+      Une panoplie de produits et équipements pour vous accompagner dans les différentes étapes de votre projet : recherchez, filtrez par catégorie ou par
+      marque, et ajoutez au panier.
+    </p>
+  </PageHero>
+
+  <section class="container" style="margin-bottom:clamp(48px,6vw,80px)">
+    <div class="ccards ccards--small">
+      {roots.map((c, i) => <CategoryCard category={c} delay={(i % 4) * 0.05} />)}
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <Shop products={products} chips={roots} />
+    </div>
+  </section>
+
+  <CTA />
+</Base>

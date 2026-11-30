@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { CONTACT, RABAT, SOCIAL } from '../data/site';
+---
+
+<Base title="Contact" description={`Contactez Dental Project : ${CONTACT.street}, ${CONTACT.district}, ${CONTACT.city}. Téléphone : ${CONTACT.tel} · ${CONTACT.email}`}>
+  <PageHero eyebrow="Contact" crumbs={[{ label: 'Contact' }]}>
+    <Fragment slot="title">Laissez-nous un <span class="serif">message</span></Fragment>
+    <p class="lead" data-reveal style="--d:.2s">Une question, un devis, un projet d’installation : notre équipe aura le plaisir de vous répondre.</p>
+  </PageHero>
+
+  <section class="section" style="padding-top:0">
+    <div class="container contact">
+      <form class="form" data-mailto={CONTACT.email} data-subject="Message depuis dentalproject.ma" data-reveal novalidate>
+        <div class="form__grid">
+          <div class="field">
+            <label for="nom">Votre nom *</label>
+            <input id="nom" name="nom" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="tel">Téléphone</label>
+            <input id="tel" name="tel" type="tel" autocomplete="tel" />
+          </div>
+          <div class="field field--full">
+            <label for="email">Votre e-mail *</label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="field field--full">
+            <label for="sujet">Sujet</label>
+            <input id="sujet" name="sujet" />
+          </div>
+          <div class="field field--full">
+            <label for="message">Message *</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+        </div>
+        <button class="btn btn--primary" type="submit" data-magnetic>Envoyer <Icon name="arrow" /></button>
+        <p class="form__note" data-sent hidden>Votre messagerie s’ouvre avec le message prêt à envoyer.</p>
+      </form>
+
+      <div class="info">
+        <a class="info__item" href={CONTACT.maps} target="_blank" rel="noopener" data-reveal>
+          <Icon name="pin" />
+          <span><small>Adresse</small>{CONTACT.street} – {CONTACT.district}<br />{CONTACT.zip} {CONTACT.city}</span>
+        </a>
+        <div class="info__item" data-reveal style="--d:.06s">
+          <Icon name="phone" />
+          <span>
+            <small>Téléphone</small>
+            <a href={CONTACT.telHref}>{CONTACT.tel}</a> · <a href={CONTACT.tel2Href}>{CONTACT.tel2}</a><br />
+            S.A.V : <a href={CONTACT.savHref}>{CONTACT.sav}</a>
+          </span>
+        </div>
+        <a class="info__item" href={`mailto:${CONTACT.email}`} data-reveal style="--d:.12s">
+          <Icon name="mail" />
+          <span><small>E-mail</small>{CONTACT.email}</span>
+        </a>
+        <div class="info__item" data-reveal style="--d:.18s">
+          <Icon name="clock" />
+          <span>
+            <small>Horaires</small>
+            {
+              CONTACT.hours.map((h) => (
+                <>
+                  {h.days} : {h.time}
+                  <br />
+                </>
+              ))
+            }
+          </span>
+        </div>
+        <a class="info__item" href={RABAT.maps} target="_blank" rel="noopener" data-reveal style="--d:.22s">
+          <Icon name="pin" />
+          <span><small>Agence de {RABAT.city}</small>{RABAT.street}, {RABAT.city}<br />{RABAT.tel} · {RABAT.email}</span>
+        </a>
+        <div class="socials" data-reveal style="--d:.26s">
+          {
+            SOCIAL.map((s) => (
+              <a href={s.href} target="_blank" rel="noopener" aria-label={s.name}>
+                <Icon name={s.name === 'Instagram' ? 'instagram' : 'facebook'} />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+    <div class="container" style="margin-top:clamp(48px,6vw,80px)">
+      <div class="map" data-reveal>
+        <iframe src={CONTACT.embed} title="Dental Project sur la carte" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+</Base>
